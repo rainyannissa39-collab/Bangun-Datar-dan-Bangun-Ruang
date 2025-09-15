@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumus Bangun Datar & Ruang - SMP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .shape-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            box-shadow: 20px 20px 60px #d9d9d9, -20px -20px 60px #ffffff;
+        }
+        .shape-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 25px 25px 80px #d0d0d0, -25px -25px 80px #ffffff;
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #764ba2, #667eea);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(118, 75, 162, 0.3);
+        }
+        .btn-secondary {
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: linear-gradient(45deg, #f5576c, #f093fb);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 87, 108, 0.3);
+        }
+        .btn-tertiary {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            transition: all 0.3s ease;
+        }
+        .btn-tertiary:hover {
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 172, 254, 0.3);
+        }
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .floating-shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+        .floating-shape:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .floating-shape:nth-child(2) { top: 20%; right: 10%; animation-delay: 1s; }
+        .floating-shape:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 2s; }
+        .floating-shape:nth-child(4) { bottom: 10%; right: 20%; animation-delay: 3s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .tab-active {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .modal-content {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            border-radius: 20px;
+        }
+        
+        .icon-bounce {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+    <!-- Floating Background Shapes -->
+    <div class="floating-shapes">
+        <div class="floating-shape w-20 h-20 bg-white rounded-full"></div>
+        <div class="floating-shape w-16 h-16 bg-white" style="clip-path: polygon(50% 0%, 0% 100%, 100% 100%);"></div>
+        <div class="floating-shape w-24 h-12 bg-white rounded-full"></div>
+        <div class="floating-shape w-18 h-18 bg-white" style="clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);"></div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8 relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="glass-card rounded-3xl p-8 mb-8">
+                <h1 class="text-5xl font-bold text-white mb-4 icon-bounce">
+                    📐 Rumus Bangun Datar & Ruang
+                </h1>
+                <p class="text-xl text-white opacity-90">Pelajari matematika dengan cara yang menyenangkan!</p>
+                <div class="flex justify-center mt-6">
+                    <div class="w-20 h-1 bg-white rounded-full opacity-50"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex justify-center mb-12">
+            <div class="glass-card rounded-2xl p-3 shadow-2xl">
+                <button onclick="showSection('datar')" id="btn-datar" class="tab-active px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300">
+                    🔷 Bangun Datar
+                </button>
+                <button onclick="showSection('ruang')" id="btn-ruang" class="px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 text-white hover:bg-white hover:bg-opacity-20">
+                    🧊 Bangun Ruang
+                </button>
+            </div>
+        </div>
+
+        <!-- Bangun Datar Section -->
+        <div id="section-datar" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mb-8">
+            <div class="shape-card rounded-3xl p-6 border-l-4 border-blue-500">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                        <span class="text-3xl">⬜</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Persegi</h3>
+                        <p class="text-sm text-gray-500">4 sisi sama panjang</p>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="showFormula('persegi')" class="btn-primary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        📚 Lihat Rumus
+                    </button>
+                    <button onclick="showSimulation('persegi')" class="btn-secondary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🧮 Simulasi
+                    </button>
+                    <button onclick="showExercise('persegi')" class="btn-tertiary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🎯 Latihan Soal
+                    </button>
+                </div>
+            </div>
+
+            <div class="shape-card rounded-3xl p-6 border-l-4 border-green-500">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                        <span class="text-3xl">▭</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Persegi Panjang</h3>
+                        <p class="text-sm text-gray-500">Panjang ≠ Lebar</p>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="showFormula('persegi-panjang')" class="btn-primary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        📚 Lihat Rumus
+                    </button>
+                    <button onclick="showSimulation('persegi-panjang')" class="btn-secondary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🧮 Simulasi
+                    </button>
+                    <button onclick="showExercise('persegi-panjang')" class="btn-tertiary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🎯 Latihan Soal
+                    </button>
+                </div>
+            </div>
+
+            <div class="shape-card rounded-3xl p-6 border-l-4 border-purple-500">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                        <span class="text-3xl">🔺</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Segitiga</h3>
+                        <p class="text-sm text-gray-500">3 sisi & 3 sudut</p>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="showFormula('segitiga')" class="btn-primary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        📚 Lihat Rumus
+                    </button>
+                    <button onclick="showSimulation('segitiga')" class="btn-secondary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🧮 Simulasi
+                    </button>
+                    <button onclick="showExercise('segitiga')" class="btn-tertiary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🎯 Latihan Soal
+                    </button>
+                </div>
+            </div>
+
+            <div class="shape-card rounded-3xl p-6 border-l-4 border-red-500">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-red-400 to-red-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                        <span class="text-3xl">⭕</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Lingkaran</h3>
+                        <p class="text-sm text-gray-500">Bulat sempurna</p>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="showFormula('lingkaran')" class="btn-primary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        📚 Lihat Rumus
+                    </button>
+                    <button onclick="showSimulation('lingkaran')" class="btn-secondary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🧮 Simulasi
+                    </button>
+                    <button onclick="showExercise('lingkaran')" class="btn-tertiary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🎯 Latihan Soal
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bangun Ruang Section -->
+        <div id="section-ruang" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mb-8">
+            <div class="shape-card rounded-3xl p-6 border-l-4 border-blue-500">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                        <span class="text-3xl">🧊</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Kubus</h3>
+                        <p class="text-sm text-gray-500">6 sisi sama besar</p>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="showFormula('kubus')" class="btn-primary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        📚 Lihat Rumus
+                    </button>
+                    <button onclick="showSimulation('kubus')" class="btn-secondary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🧮 Simulasi
+                    </button>
+                    <button onclick="showExercise('kubus')" class="btn-tertiary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🎯 Latihan Soal
+                    </button>
+                </div>
+            </div>
+
+            <div class="shape-card rounded-3xl p-6 border-l-4 border-green-500">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                        <span class="text-3xl">📦</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Balok</h3>
+                        <p class="text-sm text-gray-500">Panjang, lebar, tinggi</p>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="showFormula('balok')" class="btn-primary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        📚 Lihat Rumus
+                    </button>
+                    <button onclick="showSimulation('balok')" class="btn-secondary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🧮 Simulasi
+                    </button>
+                    <button onclick="showExercise('balok')" class="btn-tertiary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🎯 Latihan Soal
+                    </button>
+                </div>
+            </div>
+
+            <div class="shape-card rounded-3xl p-6 border-l-4 border-purple-500">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                        <span class="text-3xl">🏛️</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Prisma</h3>
+                        <p class="text-sm text-gray-500">Alas & tutup sama</p>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="showFormula('prisma')" class="btn-primary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        📚 Lihat Rumus
+                    </button>
+                    <button onclick="showSimulation('prisma')" class="btn-secondary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🧮 Simulasi
+                    </button>
+                    <button onclick="showExercise('prisma')" class="btn-tertiary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🎯 Latihan Soal
+                    </button>
+                </div>
+            </div>
+
+            <div class="shape-card rounded-3xl p-6 border-l-4 border-yellow-500">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                        <span class="text-3xl">🔺</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Limas</h3>
+                        <p class="text-sm text-gray-500">Meruncing ke atas</p>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="showFormula('limas')" class="btn-primary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        📚 Lihat Rumus
+                    </button>
+                    <button onclick="showSimulation('limas')" class="btn-secondary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🧮 Simulasi
+                    </button>
+                    <button onclick="showExercise('limas')" class="btn-tertiary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🎯 Latihan Soal
+                    </button>
+                </div>
+            </div>
+
+            <div class="shape-card rounded-3xl p-6 border-l-4 border-indigo-500">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-400 to-indigo-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                        <span class="text-3xl">🥫</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Tabung</h3>
+                        <p class="text-sm text-gray-500">Alas & tutup lingkaran</p>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="showFormula('tabung')" class="btn-primary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        📚 Lihat Rumus
+                    </button>
+                    <button onclick="showSimulation('tabung')" class="btn-secondary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🧮 Simulasi
+                    </button>
+                    <button onclick="showExercise('tabung')" class="btn-tertiary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🎯 Latihan Soal
+                    </button>
+                </div>
+            </div>
+
+            <div class="shape-card rounded-3xl p-6 border-l-4 border-pink-500">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-pink-400 to-pink-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                        <span class="text-3xl">🍦</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Kerucut</h3>
+                        <p class="text-sm text-gray-500">Alas lingkaran, runcing</p>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="showFormula('kerucut')" class="btn-primary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        📚 Lihat Rumus
+                    </button>
+                    <button onclick="showSimulation('kerucut')" class="btn-secondary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🧮 Simulasi
+                    </button>
+                    <button onclick="showExercise('kerucut')" class="btn-tertiary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🎯 Latihan Soal
+                    </button>
+                </div>
+            </div>
+
+            <div class="shape-card rounded-3xl p-6 border-l-4 border-orange-500">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                        <span class="text-3xl">⚽</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Bola</h3>
+                        <p class="text-sm text-gray-500">Bulat sempurna 3D</p>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="showFormula('bola')" class="btn-primary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        📚 Lihat Rumus
+                    </button>
+                    <button onclick="showSimulation('bola')" class="btn-secondary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🧮 Simulasi
+                    </button>
+                    <button onclick="showExercise('bola')" class="btn-tertiary w-full text-white px-4 py-3 rounded-xl font-semibold shadow-lg">
+                        🎯 Latihan Soal
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4 backdrop-blur-sm">
+            <div class="modal-content max-w-5xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 id="modal-title" class="text-3xl font-bold text-gray-800"></h2>
+                        <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-3xl font-bold hover:scale-110 transition-transform">×</button>
+                    </div>
+                    <div id="modal-content"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data rumus dan soal (keeping the same data structure but will add simulation functions)
+        const formulas = {
+            'persegi': {
+                title: '📐 Rumus Persegi',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-8 rounded-2xl border border-blue-200">
+                            <h3 class="text-2xl font-bold mb-6 text-blue-800 flex items-center">
+                                <span class="mr-3">📏</span> Rumus Persegi
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-blue-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Luas (L)</h4>
+                                    <p class="text-2xl font-mono bg-blue-50 p-4 rounded-lg text-blue-800 font-bold">L = s × s = s²</p>
+                                    <p class="text-sm text-gray-600 mt-3">s = panjang sisi</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-green-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Keliling (K)</h4>
+                                    <p class="text-2xl font-mono bg-green-50 p-4 rounded-lg text-green-800 font-bold">K = 4 × s</p>
+                                    <p class="text-sm text-gray-600 mt-3">s = panjang sisi</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-8 rounded-2xl border border-green-200">
+                            <h3 class="text-2xl font-bold mb-6 text-green-800 flex items-center">
+                                <span class="mr-3">💡</span> Contoh Soal
+                            </h3>
+                            <div class="bg-white p-6 rounded-xl shadow-lg">
+                                <p class="mb-4 text-lg"><strong>Soal:</strong> Sebuah persegi memiliki panjang sisi 8 cm. Hitunglah luas dan kelilingnya!</p>
+                                <div class="bg-gray-50 p-6 rounded-lg">
+                                    <p class="font-semibold text-gray-800 mb-2">Penyelesaian:</p>
+                                    <p class="mb-2">Diketahui: s = 8 cm</p>
+                                    <p class="mb-2">Luas = s² = 8² = <span class="font-bold text-blue-600">64 cm²</span></p>
+                                    <p>Keliling = 4 × s = 4 × 8 = <span class="font-bold text-green-600">32 cm</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'persegi-panjang': {
+                title: '📐 Rumus Persegi Panjang',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-8 rounded-2xl border border-green-200">
+                            <h3 class="text-2xl font-bold mb-6 text-green-800 flex items-center">
+                                <span class="mr-3">📏</span> Rumus Persegi Panjang
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-blue-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Luas (L)</h4>
+                                    <p class="text-2xl font-mono bg-blue-50 p-4 rounded-lg text-blue-800 font-bold">L = p × l</p>
+                                    <p class="text-sm text-gray-600 mt-3">p = panjang, l = lebar</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-green-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Keliling (K)</h4>
+                                    <p class="text-2xl font-mono bg-green-50 p-4 rounded-lg text-green-800 font-bold">K = 2(p + l)</p>
+                                    <p class="text-sm text-gray-600 mt-3">p = panjang, l = lebar</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'segitiga': {
+                title: '📐 Rumus Segitiga',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-2xl border border-purple-200">
+                            <h3 class="text-2xl font-bold mb-6 text-purple-800 flex items-center">
+                                <span class="mr-3">📏</span> Rumus Segitiga
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-blue-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Luas (L)</h4>
+                                    <p class="text-2xl font-mono bg-blue-50 p-4 rounded-lg text-blue-800 font-bold">L = ½ × a × t</p>
+                                    <p class="text-sm text-gray-600 mt-3">a = alas, t = tinggi</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-green-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Keliling (K)</h4>
+                                    <p class="text-2xl font-mono bg-green-50 p-4 rounded-lg text-green-800 font-bold">K = a + b + c</p>
+                                    <p class="text-sm text-gray-600 mt-3">a, b, c = panjang sisi</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'lingkaran': {
+                title: '📐 Rumus Lingkaran',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-red-50 to-pink-50 p-8 rounded-2xl border border-red-200">
+                            <h3 class="text-2xl font-bold mb-6 text-red-800 flex items-center">
+                                <span class="mr-3">📏</span> Rumus Lingkaran
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-blue-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Luas (L)</h4>
+                                    <p class="text-2xl font-mono bg-blue-50 p-4 rounded-lg text-blue-800 font-bold">L = π × r²</p>
+                                    <p class="text-sm text-gray-600 mt-3">π = 3,14 atau 22/7, r = jari-jari</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-green-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Keliling (K)</h4>
+                                    <p class="text-2xl font-mono bg-green-50 p-4 rounded-lg text-green-800 font-bold">K = 2 × π × r</p>
+                                    <p class="text-sm text-gray-600 mt-3">π = 3,14 atau 22/7, r = jari-jari</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'kubus': {
+                title: '🧊 Rumus Kubus',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-8 rounded-2xl border border-blue-200">
+                            <h3 class="text-2xl font-bold mb-6 text-blue-800 flex items-center">
+                                <span class="mr-3">📏</span> Rumus Kubus
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-purple-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Volume (V)</h4>
+                                    <p class="text-2xl font-mono bg-purple-50 p-4 rounded-lg text-purple-800 font-bold">V = s³</p>
+                                    <p class="text-sm text-gray-600 mt-3">s = panjang rusuk</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-orange-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Luas Permukaan (LP)</h4>
+                                    <p class="text-2xl font-mono bg-orange-50 p-4 rounded-lg text-orange-800 font-bold">LP = 6 × s²</p>
+                                    <p class="text-sm text-gray-600 mt-3">s = panjang rusuk</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'balok': {
+                title: '📦 Rumus Balok',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-8 rounded-2xl border border-green-200">
+                            <h3 class="text-2xl font-bold mb-6 text-green-800 flex items-center">
+                                <span class="mr-3">📏</span> Rumus Balok
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-purple-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Volume (V)</h4>
+                                    <p class="text-2xl font-mono bg-purple-50 p-4 rounded-lg text-purple-800 font-bold">V = p × l × t</p>
+                                    <p class="text-sm text-gray-600 mt-3">p = panjang, l = lebar, t = tinggi</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-orange-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Luas Permukaan (LP)</h4>
+                                    <p class="text-2xl font-mono bg-orange-50 p-4 rounded-lg text-orange-800 font-bold">LP = 2(pl + pt + lt)</p>
+                                    <p class="text-sm text-gray-600 mt-3">p = panjang, l = lebar, t = tinggi</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'prisma': {
+                title: '🏛️ Rumus Prisma',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-2xl border border-purple-200">
+                            <h3 class="text-2xl font-bold mb-6 text-purple-800 flex items-center">
+                                <span class="mr-3">📏</span> Rumus Prisma
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-purple-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Volume (V)</h4>
+                                    <p class="text-2xl font-mono bg-purple-50 p-4 rounded-lg text-purple-800 font-bold">V = Luas Alas × Tinggi</p>
+                                    <p class="text-sm text-gray-600 mt-3">Contoh: Prisma segitiga = ½ × a × t × tinggi prisma</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-orange-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Luas Permukaan (LP)</h4>
+                                    <p class="text-2xl font-mono bg-orange-50 p-4 rounded-lg text-orange-800 font-bold">LP = 2 × Luas Alas + Luas Sisi Tegak</p>
+                                    <p class="text-sm text-gray-600 mt-3">Luas Sisi Tegak = Keliling Alas × Tinggi</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'limas': {
+                title: '🔺 Rumus Limas',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-yellow-50 to-orange-50 p-8 rounded-2xl border border-yellow-200">
+                            <h3 class="text-2xl font-bold mb-6 text-yellow-800 flex items-center">
+                                <span class="mr-3">📏</span> Rumus Limas
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-purple-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Volume (V)</h4>
+                                    <p class="text-2xl font-mono bg-purple-50 p-4 rounded-lg text-purple-800 font-bold">V = ⅓ × Luas Alas × Tinggi</p>
+                                    <p class="text-sm text-gray-600 mt-3">Contoh: Limas persegi = ⅓ × s² × t</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-orange-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Luas Permukaan (LP)</h4>
+                                    <p class="text-2xl font-mono bg-orange-50 p-4 rounded-lg text-orange-800 font-bold">LP = Luas Alas + Luas Sisi Tegak</p>
+                                    <p class="text-sm text-gray-600 mt-3">Jumlah luas semua sisi segitiga</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'tabung': {
+                title: '🥫 Rumus Tabung',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-indigo-50 to-blue-50 p-8 rounded-2xl border border-indigo-200">
+                            <h3 class="text-2xl font-bold mb-6 text-indigo-800 flex items-center">
+                                <span class="mr-3">📏</span> Rumus Tabung
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-purple-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Volume (V)</h4>
+                                    <p class="text-2xl font-mono bg-purple-50 p-4 rounded-lg text-purple-800 font-bold">V = π × r² × t</p>
+                                    <p class="text-sm text-gray-600 mt-3">π = 3,14 atau 22/7, r = jari-jari, t = tinggi</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-orange-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Luas Permukaan (LP)</h4>
+                                    <p class="text-2xl font-mono bg-orange-50 p-4 rounded-lg text-orange-800 font-bold">LP = 2πr(r + t)</p>
+                                    <p class="text-sm text-gray-600 mt-3">= 2 × luas alas + luas selimut</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'kerucut': {
+                title: '🍦 Rumus Kerucut',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-pink-50 to-red-50 p-8 rounded-2xl border border-pink-200">
+                            <h3 class="text-2xl font-bold mb-6 text-pink-800 flex items-center">
+                                <span class="mr-3">📏</span> Rumus Kerucut
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-purple-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Volume (V)</h4>
+                                    <p class="text-2xl font-mono bg-purple-50 p-4 rounded-lg text-purple-800 font-bold">V = ⅓ × π × r² × t</p>
+                                    <p class="text-sm text-gray-600 mt-3">π = 3,14 atau 22/7, r = jari-jari, t = tinggi</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-orange-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Luas Permukaan (LP)</h4>
+                                    <p class="text-2xl font-mono bg-orange-50 p-4 rounded-lg text-orange-800 font-bold">LP = πr(r + s)</p>
+                                    <p class="text-sm text-gray-600 mt-3">s = garis pelukis, s = √(r² + t²)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'bola': {
+                title: '⚽ Rumus Bola',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-orange-50 to-red-50 p-8 rounded-2xl border border-orange-200">
+                            <h3 class="text-2xl font-bold mb-6 text-orange-800 flex items-center">
+                                <span class="mr-3">📏</span> Rumus Bola
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-purple-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Volume (V)</h4>
+                                    <p class="text-2xl font-mono bg-purple-50 p-4 rounded-lg text-purple-800 font-bold">V = ⁴⁄₃ × π × r³</p>
+                                    <p class="text-sm text-gray-600 mt-3">π = 3,14 atau 22/7, r = jari-jari</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-orange-500">
+                                    <h4 class="font-bold text-gray-700 mb-3 text-lg">Luas Permukaan (LP)</h4>
+                                    <p class="text-2xl font-mono bg-orange-50 p-4 rounded-lg text-orange-800 font-bold">LP = 4 × π × r²</p>
+                                    <p class="text-sm text-gray-600 mt-3">π = 3,14 atau 22/7, r = jari-jari</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        const simulations = {
+            'persegi': {
+                title: '🧮 Simulasi Kalkulator Persegi',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-2xl border border-purple-200">
+                            <h3 class="text-2xl font-bold mb-6 text-purple-800 flex items-center">
+                                <span class="mr-3">🧮</span> Kalkulator Interaktif Persegi
+                            </h3>
+                            <div class="bg-white p-6 rounded-xl shadow-lg">
+                                <div class="mb-6">
+                                    <label class="block text-lg font-semibold text-gray-700 mb-3">Panjang Sisi (s) dalam cm:</label>
+                                    <input type="number" id="persegi-sisi" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Masukkan panjang sisi" oninput="calculatePersegi()">
+                                </div>
+                                <div id="persegi-result" class="hidden">
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-6 rounded-xl border-l-4 border-blue-500">
+                                            <p class="font-bold text-blue-800 text-lg mb-2">📐 Luas:</p>
+                                            <p id="persegi-luas" class="text-3xl font-bold text-blue-600"></p>
+                                        </div>
+                                        <div class="bg-gradient-to-r from-green-50 to-green-100 p-6 rounded-xl border-l-4 border-green-500">
+                                            <p class="font-bold text-green-800 text-lg mb-2">📏 Keliling:</p>
+                                            <p id="persegi-keliling" class="text-3xl font-bold text-green-600"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'persegi-panjang': {
+                title: '🧮 Simulasi Kalkulator Persegi Panjang',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-8 rounded-2xl border border-green-200">
+                            <h3 class="text-2xl font-bold mb-6 text-green-800 flex items-center">
+                                <span class="mr-3">🧮</span> Kalkulator Interaktif Persegi Panjang
+                            </h3>
+                            <div class="bg-white p-6 rounded-xl shadow-lg">
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Panjang (p) dalam cm:</label>
+                                        <input type="number" id="pp-panjang" class="w-full px-4 py-3 text-lg border-2 border-green-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-green-200 focus:border-green-500 transition-all" placeholder="Masukkan panjang" oninput="calculatePersegiPanjang()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Lebar (l) dalam cm:</label>
+                                        <input type="number" id="pp-lebar" class="w-full px-4 py-3 text-lg border-2 border-green-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-green-200 focus:border-green-500 transition-all" placeholder="Masukkan lebar" oninput="calculatePersegiPanjang()">
+                                    </div>
+                                </div>
+                                <div id="pp-result" class="hidden">
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-6 rounded-xl border-l-4 border-blue-500">
+                                            <p class="font-bold text-blue-800 text-lg mb-2">📐 Luas:</p>
+                                            <p id="pp-luas" class="text-3xl font-bold text-blue-600"></p>
+                                        </div>
+                                        <div class="bg-gradient-to-r from-green-50 to-green-100 p-6 rounded-xl border-l-4 border-green-500">
+                                            <p class="font-bold text-green-800 text-lg mb-2">📏 Keliling:</p>
+                                            <p id="pp-keliling" class="text-3xl font-bold text-green-600"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'segitiga': {
+                title: '🧮 Simulasi Kalkulator Segitiga',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-2xl border border-purple-200">
+                            <h3 class="text-2xl font-bold mb-6 text-purple-800 flex items-center">
+                                <span class="mr-3">🧮</span> Kalkulator Interaktif Segitiga
+                            </h3>
+                            <div class="bg-white p-6 rounded-xl shadow-lg">
+                                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Alas (a) dalam cm:</label>
+                                        <input type="number" id="segitiga-alas" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Masukkan alas" oninput="calculateSegitiga()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi (t) dalam cm:</label>
+                                        <input type="number" id="segitiga-tinggi" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Masukkan tinggi" oninput="calculateSegitiga()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Sisi Miring (c) dalam cm:</label>
+                                        <input type="number" id="segitiga-miring" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Untuk keliling (opsional)" oninput="calculateSegitiga()">
+                                    </div>
+                                </div>
+                                <div id="segitiga-result" class="hidden">
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-6 rounded-xl border-l-4 border-blue-500">
+                                            <p class="font-bold text-blue-800 text-lg mb-2">📐 Luas:</p>
+                                            <p id="segitiga-luas" class="text-3xl font-bold text-blue-600"></p>
+                                        </div>
+                                        <div class="bg-gradient-to-r from-green-50 to-green-100 p-6 rounded-xl border-l-4 border-green-500">
+                                            <p class="font-bold text-green-800 text-lg mb-2">📏 Keliling:</p>
+                                            <p id="segitiga-keliling" class="text-3xl font-bold text-green-600"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'lingkaran': {
+                title: '🧮 Simulasi Kalkulator Lingkaran',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-red-50 to-pink-50 p-8 rounded-2xl border border-red-200">
+                            <h3 class="text-2xl font-bold mb-6 text-red-800 flex items-center">
+                                <span class="mr-3">🧮</span> Kalkulator Interaktif Lingkaran
+                            </h3>
+                            <div class="bg-white p-6 rounded-xl shadow-lg">
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Jari-jari (r) dalam cm:</label>
+                                        <input type="number" id="lingkaran-radius" class="w-full px-4 py-3 text-lg border-2 border-red-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-red-200 focus:border-red-500 transition-all" placeholder="Masukkan jari-jari" oninput="calculateLingkaran()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Nilai π:</label>
+                                        <select id="lingkaran-pi" class="w-full px-4 py-3 text-lg border-2 border-red-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-red-200 focus:border-red-500 transition-all" onchange="calculateLingkaran()">
+                                            <option value="3.14">3,14</option>
+                                            <option value="22/7">22/7</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div id="lingkaran-result" class="hidden">
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-6 rounded-xl border-l-4 border-blue-500">
+                                            <p class="font-bold text-blue-800 text-lg mb-2">📐 Luas:</p>
+                                            <p id="lingkaran-luas" class="text-3xl font-bold text-blue-600"></p>
+                                        </div>
+                                        <div class="bg-gradient-to-r from-green-50 to-green-100 p-6 rounded-xl border-l-4 border-green-500">
+                                            <p class="font-bold text-green-800 text-lg mb-2">📏 Keliling:</p>
+                                            <p id="lingkaran-keliling" class="text-3xl font-bold text-green-600"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'kubus': {
+                title: '🧮 Simulasi Kalkulator Kubus',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-8 rounded-2xl border border-blue-200">
+                            <h3 class="text-2xl font-bold mb-6 text-blue-800 flex items-center">
+                                <span class="mr-3">🧮</span> Kalkulator Interaktif Kubus
+                            </h3>
+                            <div class="bg-white p-6 rounded-xl shadow-lg">
+                                <div class="mb-6">
+                                    <label class="block text-lg font-semibold text-gray-700 mb-3">Panjang Rusuk (s) dalam cm:</label>
+                                    <input type="number" id="kubus-rusuk" class="w-full px-4 py-3 text-lg border-2 border-blue-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition-all" placeholder="Masukkan panjang rusuk" oninput="calculateKubus()">
+                                </div>
+                                <div id="kubus-result" class="hidden">
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-6 rounded-xl border-l-4 border-purple-500">
+                                            <p class="font-bold text-purple-800 text-lg mb-2">📦 Volume:</p>
+                                            <p id="kubus-volume" class="text-3xl font-bold text-purple-600"></p>
+                                        </div>
+                                        <div class="bg-gradient-to-r from-orange-50 to-orange-100 p-6 rounded-xl border-l-4 border-orange-500">
+                                            <p class="font-bold text-orange-800 text-lg mb-2">📐 Luas Permukaan:</p>
+                                            <p id="kubus-luas" class="text-3xl font-bold text-orange-600"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'balok': {
+                title: '🧮 Simulasi Kalkulator Balok',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-8 rounded-2xl border border-green-200">
+                            <h3 class="text-2xl font-bold mb-6 text-green-800 flex items-center">
+                                <span class="mr-3">🧮</span> Kalkulator Interaktif Balok
+                            </h3>
+                            <div class="bg-white p-6 rounded-xl shadow-lg">
+                                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Panjang (p) dalam cm:</label>
+                                        <input type="number" id="balok-panjang" class="w-full px-4 py-3 text-lg border-2 border-green-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-green-200 focus:border-green-500 transition-all" placeholder="Masukkan panjang" oninput="calculateBalok()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Lebar (l) dalam cm:</label>
+                                        <input type="number" id="balok-lebar" class="w-full px-4 py-3 text-lg border-2 border-green-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-green-200 focus:border-green-500 transition-all" placeholder="Masukkan lebar" oninput="calculateBalok()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi (t) dalam cm:</label>
+                                        <input type="number" id="balok-tinggi" class="w-full px-4 py-3 text-lg border-2 border-green-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-green-200 focus:border-green-500 transition-all" placeholder="Masukkan tinggi" oninput="calculateBalok()">
+                                    </div>
+                                </div>
+                                <div id="balok-result" class="hidden">
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-6 rounded-xl border-l-4 border-purple-500">
+                                            <p class="font-bold text-purple-800 text-lg mb-2">📦 Volume:</p>
+                                            <p id="balok-volume" class="text-3xl font-bold text-purple-600"></p>
+                                        </div>
+                                        <div class="bg-gradient-to-r from-orange-50 to-orange-100 p-6 rounded-xl border-l-4 border-orange-500">
+                                            <p class="font-bold text-orange-800 text-lg mb-2">📐 Luas Permukaan:</p>
+                                            <p id="balok-luas" class="text-3xl font-bold text-orange-600"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'prisma': {
+                title: '🧮 Simulasi Kalkulator Prisma',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-2xl border border-purple-200">
+                            <h3 class="text-2xl font-bold mb-6 text-purple-800 flex items-center">
+                                <span class="mr-3">🧮</span> Kalkulator Interaktif Prisma
+                            </h3>
+                            <div class="bg-white p-6 rounded-xl shadow-lg">
+                                <div class="mb-6">
+                                    <label class="block text-lg font-semibold text-gray-700 mb-3">Pilih Jenis Alas Prisma:</label>
+                                    <select id="prisma-type" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" onchange="changePrismaType()">
+                                        <option value="segitiga">Prisma Segitiga</option>
+                                        <option value="persegi">Prisma Persegi</option>
+                                        <option value="persegi-panjang">Prisma Persegi Panjang</option>
+                                        <option value="trapesium">Prisma Trapesium</option>
+                        <option value="trapesium-siku">Prisma Trapesium Siku-Siku</option>
+                                        <option value="jajargenjang">Prisma Jajargenjang</option>
+                                        <option value="segilima">Prisma Segilima</option>
+                                    </select>
+                                </div>
+                                <div id="prisma-inputs"></div>
+                                <div id="prisma-result" class="hidden">
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-6 rounded-xl border-l-4 border-purple-500">
+                                            <p class="font-bold text-purple-800 text-lg mb-2">📦 Volume:</p>
+                                            <p id="prisma-volume" class="text-3xl font-bold text-purple-600"></p>
+                                        </div>
+                                        <div class="bg-gradient-to-r from-orange-50 to-orange-100 p-6 rounded-xl border-l-4 border-orange-500">
+                                            <p class="font-bold text-orange-800 text-lg mb-2">📐 Luas Permukaan:</p>
+                                            <p id="prisma-luas" class="text-3xl font-bold text-orange-600"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'limas': {
+                title: '🧮 Simulasi Kalkulator Limas',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-yellow-50 to-orange-50 p-8 rounded-2xl border border-yellow-200">
+                            <h3 class="text-2xl font-bold mb-6 text-yellow-800 flex items-center">
+                                <span class="mr-3">🧮</span> Kalkulator Interaktif Limas
+                            </h3>
+                            <div class="bg-white p-6 rounded-xl shadow-lg">
+                                <div class="mb-6">
+                                    <label class="block text-lg font-semibold text-gray-700 mb-3">Pilih Jenis Alas Limas:</label>
+                                    <select id="limas-type" class="w-full px-4 py-3 text-lg border-2 border-yellow-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-yellow-200 focus:border-yellow-500 transition-all" onchange="changeLimasType()">
+                                        <option value="persegi">Limas Persegi</option>
+                                        <option value="segitiga">Limas Segitiga</option>
+                                        <option value="persegi-panjang">Limas Persegi Panjang</option>
+                                    </select>
+                                </div>
+                                <div id="limas-inputs"></div>
+                                <div id="limas-result" class="hidden">
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-6 rounded-xl border-l-4 border-purple-500">
+                                            <p class="font-bold text-purple-800 text-lg mb-2">📦 Volume:</p>
+                                            <p id="limas-volume" class="text-3xl font-bold text-purple-600"></p>
+                                        </div>
+                                        <div class="bg-gradient-to-r from-orange-50 to-orange-100 p-6 rounded-xl border-l-4 border-orange-500">
+                                            <p class="font-bold text-orange-800 text-lg mb-2">📐 Luas Permukaan:</p>
+                                            <p id="limas-luas" class="text-3xl font-bold text-orange-600"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'tabung': {
+                title: '🧮 Simulasi Kalkulator Tabung',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-indigo-50 to-blue-50 p-8 rounded-2xl border border-indigo-200">
+                            <h3 class="text-2xl font-bold mb-6 text-indigo-800 flex items-center">
+                                <span class="mr-3">🧮</span> Kalkulator Interaktif Tabung
+                            </h3>
+                            <div class="bg-white p-6 rounded-xl shadow-lg">
+                                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Jari-jari (r) dalam cm:</label>
+                                        <input type="number" id="tabung-radius" class="w-full px-4 py-3 text-lg border-2 border-indigo-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-indigo-200 focus:border-indigo-500 transition-all" placeholder="Masukkan jari-jari" oninput="calculateTabung()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi (t) dalam cm:</label>
+                                        <input type="number" id="tabung-tinggi" class="w-full px-4 py-3 text-lg border-2 border-indigo-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-indigo-200 focus:border-indigo-500 transition-all" placeholder="Masukkan tinggi" oninput="calculateTabung()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Nilai π:</label>
+                                        <select id="tabung-pi" class="w-full px-4 py-3 text-lg border-2 border-indigo-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-indigo-200 focus:border-indigo-500 transition-all" onchange="calculateTabung()">
+                                            <option value="3.14">3,14</option>
+                                            <option value="22/7">22/7</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div id="tabung-result" class="hidden">
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-6 rounded-xl border-l-4 border-purple-500">
+                                            <p class="font-bold text-purple-800 text-lg mb-2">📦 Volume:</p>
+                                            <p id="tabung-volume" class="text-3xl font-bold text-purple-600"></p>
+                                        </div>
+                                        <div class="bg-gradient-to-r from-orange-50 to-orange-100 p-6 rounded-xl border-l-4 border-orange-500">
+                                            <p class="font-bold text-orange-800 text-lg mb-2">📐 Luas Permukaan:</p>
+                                            <p id="tabung-luas" class="text-3xl font-bold text-orange-600"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'kerucut': {
+                title: '🧮 Simulasi Kalkulator Kerucut',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-pink-50 to-red-50 p-8 rounded-2xl border border-pink-200">
+                            <h3 class="text-2xl font-bold mb-6 text-pink-800 flex items-center">
+                                <span class="mr-3">🧮</span> Kalkulator Interaktif Kerucut
+                            </h3>
+                            <div class="bg-white p-6 rounded-xl shadow-lg">
+                                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Jari-jari (r) dalam cm:</label>
+                                        <input type="number" id="kerucut-radius" class="w-full px-4 py-3 text-lg border-2 border-pink-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-pink-200 focus:border-pink-500 transition-all" placeholder="Masukkan jari-jari" oninput="calculateKerucut()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi (t) dalam cm:</label>
+                                        <input type="number" id="kerucut-tinggi" class="w-full px-4 py-3 text-lg border-2 border-pink-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-pink-200 focus:border-pink-500 transition-all" placeholder="Masukkan tinggi" oninput="calculateKerucut()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Nilai π:</label>
+                                        <select id="kerucut-pi" class="w-full px-4 py-3 text-lg border-2 border-pink-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-pink-200 focus:border-pink-500 transition-all" onchange="calculateKerucut()">
+                                            <option value="3.14">3,14</option>
+                                            <option value="22/7">22/7</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div id="kerucut-result" class="hidden">
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-6 rounded-xl border-l-4 border-purple-500">
+                                            <p class="font-bold text-purple-800 text-lg mb-2">📦 Volume:</p>
+                                            <p id="kerucut-volume" class="text-3xl font-bold text-purple-600"></p>
+                                        </div>
+                                        <div class="bg-gradient-to-r from-orange-50 to-orange-100 p-6 rounded-xl border-l-4 border-orange-500">
+                                            <p class="font-bold text-orange-800 text-lg mb-2">📐 Luas Permukaan:</p>
+                                            <p id="kerucut-luas" class="text-3xl font-bold text-orange-600"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'bola': {
+                title: '🧮 Simulasi Kalkulator Bola',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-orange-50 to-red-50 p-8 rounded-2xl border border-orange-200">
+                            <h3 class="text-2xl font-bold mb-6 text-orange-800 flex items-center">
+                                <span class="mr-3">🧮</span> Kalkulator Interaktif Bola
+                            </h3>
+                            <div class="bg-white p-6 rounded-xl shadow-lg">
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Jari-jari (r) dalam cm:</label>
+                                        <input type="number" id="bola-radius" class="w-full px-4 py-3 text-lg border-2 border-orange-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition-all" placeholder="Masukkan jari-jari" oninput="calculateBola()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-lg font-semibold text-gray-700 mb-3">Nilai π:</label>
+                                        <select id="bola-pi" class="w-full px-4 py-3 text-lg border-2 border-orange-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-orange-200 focus:border-orange-500 transition-all" onchange="calculateBola()">
+                                            <option value="3.14">3,14</option>
+                                            <option value="22/7">22/7</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div id="bola-result" class="hidden">
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-6 rounded-xl border-l-4 border-purple-500">
+                                            <p class="font-bold text-purple-800 text-lg mb-2">📦 Volume:</p>
+                                            <p id="bola-volume" class="text-3xl font-bold text-purple-600"></p>
+                                        </div>
+                                        <div class="bg-gradient-to-r from-orange-50 to-orange-100 p-6 rounded-xl border-l-4 border-orange-500">
+                                            <p class="font-bold text-orange-800 text-lg mb-2">📐 Luas Permukaan:</p>
+                                            <p id="bola-luas" class="text-3xl font-bold text-orange-600"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        const exercises = {
+            'persegi': {
+                title: '🎯 Latihan Soal Persegi',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-orange-50 to-red-50 p-8 rounded-2xl border border-orange-200">
+                            <h3 class="text-2xl font-bold mb-6 text-orange-800 flex items-center">
+                                <span class="mr-3">🎯</span> Latihan Soal Persegi
+                            </h3>
+                            <div class="space-y-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-orange-500">
+                                    <p class="font-bold mb-4 text-lg text-gray-800">Soal 1:</p>
+                                    <p class="mb-6 text-lg">Sebuah persegi memiliki panjang sisi 12 cm. Hitunglah luas dan kelilingnya!</p>
+                                    <button onclick="showAnswer('persegi', 1)" class="bg-gradient-to-r from-orange-500 to-red-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-red-500 hover:to-orange-500 transition-all transform hover:scale-105 shadow-lg">
+                                        💡 Lihat Jawaban
+                                    </button>
+                                    <div id="answer-persegi-1" class="hidden mt-6 p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                                        <p class="font-bold text-green-800 mb-3 text-lg">✅ Jawaban:</p>
+                                        <div class="space-y-2 text-gray-700">
+                                            <p>Diketahui: s = 12 cm</p>
+                                            <p>Luas = s² = 12² = <span class="font-bold text-blue-600">144 cm²</span></p>
+                                            <p>Keliling = 4 × s = 4 × 12 = <span class="font-bold text-green-600">48 cm</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'persegi-panjang': {
+                title: '🎯 Latihan Soal Persegi Panjang',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-8 rounded-2xl border border-green-200">
+                            <h3 class="text-2xl font-bold mb-6 text-green-800 flex items-center">
+                                <span class="mr-3">🎯</span> Latihan Soal Persegi Panjang
+                            </h3>
+                            <div class="space-y-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-green-500">
+                                    <p class="font-bold mb-4 text-lg text-gray-800">Soal 1:</p>
+                                    <p class="mb-6 text-lg">Sebuah persegi panjang memiliki panjang 15 cm dan lebar 10 cm. Hitunglah luas dan kelilingnya!</p>
+                                    <button onclick="showAnswer('persegi-panjang', 1)" class="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-emerald-500 hover:to-green-500 transition-all transform hover:scale-105 shadow-lg">
+                                        💡 Lihat Jawaban
+                                    </button>
+                                    <div id="answer-persegi-panjang-1" class="hidden mt-6 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-200">
+                                        <p class="font-bold text-blue-800 mb-3 text-lg">✅ Jawaban:</p>
+                                        <div class="space-y-2 text-gray-700">
+                                            <p>Diketahui: p = 15 cm, l = 10 cm</p>
+                                            <p>Luas = p × l = 15 × 10 = <span class="font-bold text-blue-600">150 cm²</span></p>
+                                            <p>Keliling = 2(p + l) = 2(15 + 10) = <span class="font-bold text-green-600">50 cm</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'segitiga': {
+                title: '🎯 Latihan Soal Segitiga',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-2xl border border-purple-200">
+                            <h3 class="text-2xl font-bold mb-6 text-purple-800 flex items-center">
+                                <span class="mr-3">🎯</span> Latihan Soal Segitiga
+                            </h3>
+                            <div class="space-y-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-purple-500">
+                                    <p class="font-bold mb-4 text-lg text-gray-800">Soal 1:</p>
+                                    <p class="mb-6 text-lg">Sebuah segitiga memiliki alas 14 cm dan tinggi 8 cm. Hitunglah luasnya!</p>
+                                    <button onclick="showAnswer('segitiga', 1)" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-pink-500 hover:to-purple-500 transition-all transform hover:scale-105 shadow-lg">
+                                        💡 Lihat Jawaban
+                                    </button>
+                                    <div id="answer-segitiga-1" class="hidden mt-6 p-6 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl border border-yellow-200">
+                                        <p class="font-bold text-yellow-800 mb-3 text-lg">✅ Jawaban:</p>
+                                        <div class="space-y-2 text-gray-700">
+                                            <p>Diketahui: a = 14 cm, t = 8 cm</p>
+                                            <p>Luas = ½ × a × t = ½ × 14 × 8 = <span class="font-bold text-blue-600">56 cm²</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'lingkaran': {
+                title: '🎯 Latihan Soal Lingkaran',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-red-50 to-pink-50 p-8 rounded-2xl border border-red-200">
+                            <h3 class="text-2xl font-bold mb-6 text-red-800 flex items-center">
+                                <span class="mr-3">🎯</span> Latihan Soal Lingkaran
+                            </h3>
+                            <div class="space-y-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-red-500">
+                                    <p class="font-bold mb-4 text-lg text-gray-800">Soal 1:</p>
+                                    <p class="mb-6 text-lg">Sebuah lingkaran memiliki jari-jari 14 cm. Hitunglah luas dan kelilingnya! (π = 22/7)</p>
+                                    <button onclick="showAnswer('lingkaran', 1)" class="bg-gradient-to-r from-red-500 to-pink-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-pink-500 hover:to-red-500 transition-all transform hover:scale-105 shadow-lg">
+                                        💡 Lihat Jawaban
+                                    </button>
+                                    <div id="answer-lingkaran-1" class="hidden mt-6 p-6 bg-gradient-to-r from-indigo-50 to-blue-50 rounded-xl border border-indigo-200">
+                                        <p class="font-bold text-indigo-800 mb-3 text-lg">✅ Jawaban:</p>
+                                        <div class="space-y-2 text-gray-700">
+                                            <p>Diketahui: r = 14 cm, π = 22/7</p>
+                                            <p>Luas = π × r² = 22/7 × 14² = 22/7 × 196 = <span class="font-bold text-blue-600">616 cm²</span></p>
+                                            <p>Keliling = 2 × π × r = 2 × 22/7 × 14 = <span class="font-bold text-green-600">88 cm</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'kubus': {
+                title: '🎯 Latihan Soal Kubus',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-8 rounded-2xl border border-blue-200">
+                            <h3 class="text-2xl font-bold mb-6 text-blue-800 flex items-center">
+                                <span class="mr-3">🎯</span> Latihan Soal Kubus
+                            </h3>
+                            <div class="space-y-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-blue-500">
+                                    <p class="font-bold mb-4 text-lg text-gray-800">Soal 1:</p>
+                                    <p class="mb-6 text-lg">Sebuah kubus memiliki panjang rusuk 8 cm. Hitunglah volume dan luas permukaannya!</p>
+                                    <button onclick="showAnswer('kubus', 1)" class="bg-gradient-to-r from-blue-500 to-indigo-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-indigo-500 hover:to-blue-500 transition-all transform hover:scale-105 shadow-lg">
+                                        💡 Lihat Jawaban
+                                    </button>
+                                    <div id="answer-kubus-1" class="hidden mt-6 p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                                        <p class="font-bold text-green-800 mb-3 text-lg">✅ Jawaban:</p>
+                                        <div class="space-y-2 text-gray-700">
+                                            <p>Diketahui: s = 8 cm</p>
+                                            <p>Volume = s³ = 8³ = <span class="font-bold text-purple-600">512 cm³</span></p>
+                                            <p>Luas Permukaan = 6 × s² = 6 × 8² = <span class="font-bold text-orange-600">384 cm²</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'balok': {
+                title: '🎯 Latihan Soal Balok',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-8 rounded-2xl border border-green-200">
+                            <h3 class="text-2xl font-bold mb-6 text-green-800 flex items-center">
+                                <span class="mr-3">🎯</span> Latihan Soal Balok
+                            </h3>
+                            <div class="space-y-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-green-500">
+                                    <p class="font-bold mb-4 text-lg text-gray-800">Soal 1:</p>
+                                    <p class="mb-6 text-lg">Sebuah balok memiliki panjang 12 cm, lebar 8 cm, dan tinggi 5 cm. Hitunglah volumenya!</p>
+                                    <button onclick="showAnswer('balok', 1)" class="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-emerald-500 hover:to-green-500 transition-all transform hover:scale-105 shadow-lg">
+                                        💡 Lihat Jawaban
+                                    </button>
+                                    <div id="answer-balok-1" class="hidden mt-6 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-200">
+                                        <p class="font-bold text-blue-800 mb-3 text-lg">✅ Jawaban:</p>
+                                        <div class="space-y-2 text-gray-700">
+                                            <p>Diketahui: p = 12 cm, l = 8 cm, t = 5 cm</p>
+                                            <p>Volume = p × l × t = 12 × 8 × 5 = <span class="font-bold text-purple-600">480 cm³</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'prisma': {
+                title: '🎯 Latihan Soal Prisma',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-8 rounded-2xl border border-purple-200">
+                            <h3 class="text-2xl font-bold mb-6 text-purple-800 flex items-center">
+                                <span class="mr-3">🎯</span> Latihan Soal Prisma
+                            </h3>
+                            <div class="space-y-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-purple-500">
+                                    <p class="font-bold mb-4 text-lg text-gray-800">Soal 1 (Prisma Segitiga):</p>
+                                    <p class="mb-6 text-lg">Sebuah prisma segitiga memiliki alas segitiga dengan panjang alas 8 cm dan tinggi 6 cm. Tinggi prisma 12 cm. Hitunglah volumenya!</p>
+                                    <button onclick="showAnswer('prisma', 1)" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-pink-500 hover:to-purple-500 transition-all transform hover:scale-105 shadow-lg">
+                                        💡 Lihat Jawaban
+                                    </button>
+                                    <div id="answer-prisma-1" class="hidden mt-6 p-6 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl border border-yellow-200">
+                                        <p class="font-bold text-yellow-800 mb-3 text-lg">✅ Jawaban:</p>
+                                        <div class="space-y-2 text-gray-700">
+                                            <p>Diketahui: alas segitiga = 8 cm, tinggi segitiga = 6 cm, tinggi prisma = 12 cm</p>
+                                            <p>Luas alas = ½ × 8 × 6 = 24 cm²</p>
+                                            <p>Volume = Luas Alas × Tinggi = 24 × 12 = <span class="font-bold text-purple-600">288 cm³</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'limas': {
+                title: '🎯 Latihan Soal Limas',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-yellow-50 to-orange-50 p-8 rounded-2xl border border-yellow-200">
+                            <h3 class="text-2xl font-bold mb-6 text-yellow-800 flex items-center">
+                                <span class="mr-3">🎯</span> Latihan Soal Limas
+                            </h3>
+                            <div class="space-y-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-yellow-500">
+                                    <p class="font-bold mb-4 text-lg text-gray-800">Soal 1 (Limas Persegi):</p>
+                                    <p class="mb-6 text-lg">Sebuah limas persegi memiliki panjang sisi alas 10 cm dan tinggi 12 cm. Hitunglah volumenya!</p>
+                                    <button onclick="showAnswer('limas', 1)" class="bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-orange-500 hover:to-yellow-500 transition-all transform hover:scale-105 shadow-lg">
+                                        💡 Lihat Jawaban
+                                    </button>
+                                    <div id="answer-limas-1" class="hidden mt-6 p-6 bg-gradient-to-r from-red-50 to-pink-50 rounded-xl border border-red-200">
+                                        <p class="font-bold text-red-800 mb-3 text-lg">✅ Jawaban:</p>
+                                        <div class="space-y-2 text-gray-700">
+                                            <p>Diketahui: sisi alas = 10 cm, tinggi = 12 cm</p>
+                                            <p>Luas alas = s² = 10² = 100 cm²</p>
+                                            <p>Volume = ⅓ × Luas Alas × Tinggi = ⅓ × 100 × 12 = <span class="font-bold text-purple-600">400 cm³</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'tabung': {
+                title: '🎯 Latihan Soal Tabung',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-indigo-50 to-blue-50 p-8 rounded-2xl border border-indigo-200">
+                            <h3 class="text-2xl font-bold mb-6 text-indigo-800 flex items-center">
+                                <span class="mr-3">🎯</span> Latihan Soal Tabung
+                            </h3>
+                            <div class="space-y-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-indigo-500">
+                                    <p class="font-bold mb-4 text-lg text-gray-800">Soal 1:</p>
+                                    <p class="mb-6 text-lg">Sebuah tabung memiliki jari-jari 14 cm dan tinggi 20 cm. Hitunglah volumenya! (π = 22/7)</p>
+                                    <button onclick="showAnswer('tabung', 1)" class="bg-gradient-to-r from-indigo-500 to-blue-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-blue-500 hover:to-indigo-500 transition-all transform hover:scale-105 shadow-lg">
+                                        💡 Lihat Jawaban
+                                    </button>
+                                    <div id="answer-tabung-1" class="hidden mt-6 p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                                        <p class="font-bold text-green-800 mb-3 text-lg">✅ Jawaban:</p>
+                                        <div class="space-y-2 text-gray-700">
+                                            <p>Diketahui: r = 14 cm, t = 20 cm, π = 22/7</p>
+                                            <p>Volume = π × r² × t = 22/7 × 14² × 20 = 22/7 × 196 × 20 = <span class="font-bold text-purple-600">12320 cm³</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'kerucut': {
+                title: '🎯 Latihan Soal Kerucut',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-pink-50 to-red-50 p-8 rounded-2xl border border-pink-200">
+                            <h3 class="text-2xl font-bold mb-6 text-pink-800 flex items-center">
+                                <span class="mr-3">🎯</span> Latihan Soal Kerucut
+                            </h3>
+                            <div class="space-y-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-pink-500">
+                                    <p class="font-bold mb-4 text-lg text-gray-800">Soal 1:</p>
+                                    <p class="mb-6 text-lg">Sebuah kerucut memiliki jari-jari 14 cm dan tinggi 18 cm. Hitunglah volumenya! (π = 22/7)</p>
+                                    <button onclick="showAnswer('kerucut', 1)" class="bg-gradient-to-r from-pink-500 to-red-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-red-500 hover:to-pink-500 transition-all transform hover:scale-105 shadow-lg">
+                                        💡 Lihat Jawaban
+                                    </button>
+                                    <div id="answer-kerucut-1" class="hidden mt-6 p-6 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl border border-purple-200">
+                                        <p class="font-bold text-purple-800 mb-3 text-lg">✅ Jawaban:</p>
+                                        <div class="space-y-2 text-gray-700">
+                                            <p>Diketahui: r = 14 cm, t = 18 cm, π = 22/7</p>
+                                            <p>Volume = ⅓ × π × r² × t = ⅓ × 22/7 × 14² × 18 = ⅓ × 22/7 × 196 × 18 = <span class="font-bold text-purple-600">3696 cm³</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'bola': {
+                title: '🎯 Latihan Soal Bola',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-orange-50 to-red-50 p-8 rounded-2xl border border-orange-200">
+                            <h3 class="text-2xl font-bold mb-6 text-orange-800 flex items-center">
+                                <span class="mr-3">🎯</span> Latihan Soal Bola
+                            </h3>
+                            <div class="space-y-6">
+                                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-orange-500">
+                                    <p class="font-bold mb-4 text-lg text-gray-800">Soal 1:</p>
+                                    <p class="mb-6 text-lg">Sebuah bola memiliki jari-jari 14 cm. Hitunglah volumenya! (π = 22/7)</p>
+                                    <button onclick="showAnswer('bola', 1)" class="bg-gradient-to-r from-orange-500 to-red-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-red-500 hover:to-orange-500 transition-all transform hover:scale-105 shadow-lg">
+                                        💡 Lihat Jawaban
+                                    </button>
+                                    <div id="answer-bola-1" class="hidden mt-6 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-200">
+                                        <p class="font-bold text-blue-800 mb-3 text-lg">✅ Jawaban:</p>
+                                        <div class="space-y-2 text-gray-700">
+                                            <p>Diketahui: r = 14 cm, π = 22/7</p>
+                                            <p>Volume = ⁴⁄₃ × π × r³ = ⁴⁄₃ × 22/7 × 14³ = ⁴⁄₃ × 22/7 × 2744 = <span class="font-bold text-purple-600">11498,67 cm³</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function showSection(section) {
+            const datarSection = document.getElementById('section-datar');
+            const ruangSection = document.getElementById('section-ruang');
+            const btnDatar = document.getElementById('btn-datar');
+            const btnRuang = document.getElementById('btn-ruang');
+
+            if (section === 'datar') {
+                datarSection.classList.remove('hidden');
+                datarSection.classList.add('grid');
+                ruangSection.classList.add('hidden');
+                ruangSection.classList.remove('grid');
+                btnDatar.classList.add('tab-active');
+                btnRuang.classList.remove('tab-active');
+            } else {
+                ruangSection.classList.remove('hidden');
+                ruangSection.classList.add('grid');
+                datarSection.classList.add('hidden');
+                datarSection.classList.remove('grid');
+                btnRuang.classList.add('tab-active');
+                btnDatar.classList.remove('tab-active');
+            }
+        }
+
+        function showFormula(shape) {
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+
+            modalTitle.textContent = formulas[shape].title;
+            modalContent.innerHTML = formulas[shape].content;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function showSimulation(shape) {
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+
+            modalTitle.textContent = simulations[shape].title;
+            modalContent.innerHTML = simulations[shape].content;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function showExercise(shape) {
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+
+            modalTitle.textContent = exercises[shape].title;
+            modalContent.innerHTML = exercises[shape].content;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function showAnswer(shape, number) {
+            const answer = document.getElementById(`answer-${shape}-${number}`);
+            answer.classList.toggle('hidden');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Calculator functions for all shapes
+        function calculatePersegi() {
+            const sisi = parseFloat(document.getElementById('persegi-sisi').value);
+            const result = document.getElementById('persegi-result');
+            
+            if (sisi && sisi > 0) {
+                const luas = sisi * sisi;
+                const keliling = 4 * sisi;
+                
+                document.getElementById('persegi-luas').textContent = `${luas} cm²`;
+                document.getElementById('persegi-keliling').textContent = `${keliling} cm`;
+                result.classList.remove('hidden');
+            } else {
+                result.classList.add('hidden');
+            }
+        }
+
+        function calculatePersegiPanjang() {
+            const panjang = parseFloat(document.getElementById('pp-panjang').value);
+            const lebar = parseFloat(document.getElementById('pp-lebar').value);
+            const result = document.getElementById('pp-result');
+            
+            if (panjang && lebar && panjang > 0 && lebar > 0) {
+                const luas = panjang * lebar;
+                const keliling = 2 * (panjang + lebar);
+                
+                document.getElementById('pp-luas').textContent = `${luas} cm²`;
+                document.getElementById('pp-keliling').textContent = `${keliling} cm`;
+                result.classList.remove('hidden');
+            } else {
+                result.classList.add('hidden');
+            }
+        }
+
+        function calculateSegitiga() {
+            const alas = parseFloat(document.getElementById('segitiga-alas').value);
+            const tinggi = parseFloat(document.getElementById('segitiga-tinggi').value);
+            const miring = parseFloat(document.getElementById('segitiga-miring').value);
+            const result = document.getElementById('segitiga-result');
+            
+            if (alas && tinggi && alas > 0 && tinggi > 0) {
+                const luas = 0.5 * alas * tinggi;
+                let keliling = '';
+                
+                if (miring && miring > 0) {
+                    keliling = `${alas + tinggi + miring} cm`;
+                } else {
+                    keliling = 'Masukkan sisi miring untuk menghitung keliling';
+                }
+                
+                document.getElementById('segitiga-luas').textContent = `${luas} cm²`;
+                document.getElementById('segitiga-keliling').textContent = keliling;
+                result.classList.remove('hidden');
+            } else {
+                result.classList.add('hidden');
+            }
+        }
+
+        function calculateLingkaran() {
+            const radius = parseFloat(document.getElementById('lingkaran-radius').value);
+            const piValue = document.getElementById('lingkaran-pi').value;
+            const result = document.getElementById('lingkaran-result');
+            
+            if (radius && radius > 0) {
+                let pi;
+                if (piValue === '22/7') {
+                    pi = 22/7;
+                } else {
+                    pi = 3.14;
+                }
+                
+                const luas = pi * radius * radius;
+                const keliling = 2 * pi * radius;
+                
+                document.getElementById('lingkaran-luas').textContent = `${luas.toFixed(2)} cm²`;
+                document.getElementById('lingkaran-keliling').textContent = `${keliling.toFixed(2)} cm`;
+                result.classList.remove('hidden');
+            } else {
+                result.classList.add('hidden');
+            }
+        }
+
+        function calculateKubus() {
+            const rusuk = parseFloat(document.getElementById('kubus-rusuk').value);
+            const result = document.getElementById('kubus-result');
+            
+            if (rusuk && rusuk > 0) {
+                const volume = rusuk * rusuk * rusuk;
+                const luasPermukaan = 6 * rusuk * rusuk;
+                
+                document.getElementById('kubus-volume').textContent = `${volume} cm³`;
+                document.getElementById('kubus-luas').textContent = `${luasPermukaan} cm²`;
+                result.classList.remove('hidden');
+            } else {
+                result.classList.add('hidden');
+            }
+        }
+
+        function calculateBalok() {
+            const panjang = parseFloat(document.getElementById('balok-panjang').value);
+            const lebar = parseFloat(document.getElementById('balok-lebar').value);
+            const tinggi = parseFloat(document.getElementById('balok-tinggi').value);
+            const result = document.getElementById('balok-result');
+            
+            if (panjang && lebar && tinggi && panjang > 0 && lebar > 0 && tinggi > 0) {
+                const volume = panjang * lebar * tinggi;
+                const luasPermukaan = 2 * (panjang * lebar + panjang * tinggi + lebar * tinggi);
+                
+                document.getElementById('balok-volume').textContent = `${volume} cm³`;
+                document.getElementById('balok-luas').textContent = `${luasPermukaan} cm²`;
+                result.classList.remove('hidden');
+            } else {
+                result.classList.add('hidden');
+            }
+        }
+
+        function calculateTabung() {
+            const radius = parseFloat(document.getElementById('tabung-radius').value);
+            const tinggi = parseFloat(document.getElementById('tabung-tinggi').value);
+            const piValue = document.getElementById('tabung-pi').value;
+            const result = document.getElementById('tabung-result');
+            
+            if (radius && tinggi && radius > 0 && tinggi > 0) {
+                let pi;
+                if (piValue === '22/7') {
+                    pi = 22/7;
+                } else {
+                    pi = 3.14;
+                }
+                
+                const volume = pi * radius * radius * tinggi;
+                const luasPermukaan = 2 * pi * radius * (radius + tinggi);
+                
+                document.getElementById('tabung-volume').textContent = `${volume.toFixed(2)} cm³`;
+                document.getElementById('tabung-luas').textContent = `${luasPermukaan.toFixed(2)} cm²`;
+                result.classList.remove('hidden');
+            } else {
+                result.classList.add('hidden');
+            }
+        }
+
+        function calculateKerucut() {
+            const radius = parseFloat(document.getElementById('kerucut-radius').value);
+            const tinggi = parseFloat(document.getElementById('kerucut-tinggi').value);
+            const piValue = document.getElementById('kerucut-pi').value;
+            const result = document.getElementById('kerucut-result');
+            
+            if (radius && tinggi && radius > 0 && tinggi > 0) {
+                let pi;
+                if (piValue === '22/7') {
+                    pi = 22/7;
+                } else {
+                    pi = 3.14;
+                }
+                
+                const volume = (1/3) * pi * radius * radius * tinggi;
+                const garisPelukis = Math.sqrt(radius * radius + tinggi * tinggi);
+                const luasPermukaan = pi * radius * (radius + garisPelukis);
+                
+                document.getElementById('kerucut-volume').textContent = `${volume.toFixed(2)} cm³`;
+                document.getElementById('kerucut-luas').textContent = `${luasPermukaan.toFixed(2)} cm²`;
+                result.classList.remove('hidden');
+            } else {
+                result.classList.add('hidden');
+            }
+        }
+
+        function calculateBola() {
+            const radius = parseFloat(document.getElementById('bola-radius').value);
+            const piValue = document.getElementById('bola-pi').value;
+            const result = document.getElementById('bola-result');
+            
+            if (radius && radius > 0) {
+                let pi;
+                if (piValue === '22/7') {
+                    pi = 22/7;
+                } else {
+                    pi = 3.14;
+                }
+                
+                const volume = (4/3) * pi * radius * radius * radius;
+                const luasPermukaan = 4 * pi * radius * radius;
+                
+                document.getElementById('bola-volume').textContent = `${volume.toFixed(2)} cm³`;
+                document.getElementById('bola-luas').textContent = `${luasPermukaan.toFixed(2)} cm²`;
+                result.classList.remove('hidden');
+            } else {
+                result.classList.add('hidden');
+            }
+        }
+
+        // Dynamic Prisma Calculator
+        function changePrismaType() {
+            const type = document.getElementById('prisma-type').value;
+            const inputsDiv = document.getElementById('prisma-inputs');
+            
+            let inputsHTML = '';
+            if (type === 'segitiga') {
+                inputsHTML = `
+                    <div class="grid md:grid-cols-4 gap-4 mb-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Sisi A Segitiga (a) dalam cm:</label>
+                            <input type="number" id="prisma-sisi-a" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Masukkan sisi A" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Sisi B Segitiga (b) dalam cm:</label>
+                            <input type="number" id="prisma-sisi-b" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Masukkan sisi B" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Sisi C Segitiga (c) dalam cm:</label>
+                            <input type="number" id="prisma-sisi-c" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Masukkan sisi C" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi Prisma (tp) dalam cm:</label>
+                            <input type="number" id="prisma-tinggi-prisma" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Masukkan tinggi prisma" oninput="calculatePrisma()">
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-200 mb-6">
+                        <p class="text-sm text-blue-800"><strong>Catatan:</strong> Luas alas segitiga akan dihitung otomatis menggunakan rumus Heron: L = √[s(s-a)(s-b)(s-c)] dimana s = (a+b+c)/2</p>
+                    </div>
+                `;
+            } else if (type === 'persegi') {
+                inputsHTML = `
+                    <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Sisi Alas Persegi (s) dalam cm:</label>
+                            <input type="number" id="prisma-sisi" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Masukkan sisi alas" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi Prisma (tp) dalam cm:</label>
+                            <input type="number" id="prisma-tinggi-prisma" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Masukkan tinggi prisma" oninput="calculatePrisma()">
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'persegi-panjang') {
+                inputsHTML = `
+                    <div class="grid md:grid-cols-3 gap-4 mb-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Panjang Alas (p) dalam cm:</label>
+                            <input type="number" id="prisma-panjang" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Masukkan panjang" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Lebar Alas (l) dalam cm:</label>
+                            <input type="number" id="prisma-lebar" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Masukkan lebar" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi Prisma (tp) dalam cm:</label>
+                            <input type="number" id="prisma-tinggi-prisma" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Masukkan tinggi prisma" oninput="calculatePrisma()">
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'trapesium') {
+                inputsHTML = `
+                    <div class="grid md:grid-cols-4 gap-4 mb-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Sisi Sejajar A (a) dalam cm:</label>
+                            <input type="number" id="prisma-sisi-a" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Sisi sejajar atas" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Sisi Sejajar B (b) dalam cm:</label>
+                            <input type="number" id="prisma-sisi-b" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Sisi sejajar bawah" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi Trapesium (tt) dalam cm:</label>
+                            <input type="number" id="prisma-tinggi-trapesium" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Tinggi trapesium" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi Prisma (tp) dalam cm:</label>
+                            <input type="number" id="prisma-tinggi-prisma" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Tinggi prisma" oninput="calculatePrisma()">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Sisi Miring Kiri (c) dalam cm:</label>
+                            <input type="number" id="prisma-sisi-c" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Untuk luas permukaan (opsional)" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Sisi Miring Kanan (d) dalam cm:</label>
+                            <input type="number" id="prisma-sisi-d" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Untuk luas permukaan (opsional)" oninput="calculatePrisma()">
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'trapesium-siku') {
+                inputsHTML = `
+                    <div class="grid md:grid-cols-3 gap-4 mb-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Sisi Sejajar Atas (a) dalam cm:</label>
+                            <input type="number" id="prisma-sisi-a" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Sisi sejajar atas" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Sisi Sejajar Bawah (b) dalam cm:</label>
+                            <input type="number" id="prisma-sisi-b" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Sisi sejajar bawah" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi Trapesium (tt) dalam cm:</label>
+                            <input type="number" id="prisma-tinggi-trapesium" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Tinggi trapesium" oninput="calculatePrisma()">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi Prisma (tp) dalam cm:</label>
+                            <input type="number" id="prisma-tinggi-prisma" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Tinggi prisma" oninput="calculatePrisma()">
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200 flex items-center">
+                            <p class="text-sm text-blue-800"><strong>Info:</strong> Trapesium siku-siku memiliki 2 sudut siku-siku. Sisi miring dihitung otomatis.</p>
+                        </div>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-xl border border-green-200 mb-6">
+                        <p class="text-sm text-green-800"><strong>Rumus:</strong> Sisi miring = √[(b-a)² + tt²] dimana b > a</p>
+                    </div>
+                `;
+            } else if (type === 'jajargenjang') {
+                inputsHTML = `
+                    <div class="grid md:grid-cols-3 gap-4 mb-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Alas Jajargenjang (a) dalam cm:</label>
+                            <input type="number" id="prisma-alas-jajar" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Masukkan alas" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi Jajargenjang (tj) dalam cm:</label>
+                            <input type="number" id="prisma-tinggi-jajar" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Tinggi jajargenjang" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi Prisma (tp) dalam cm:</label>
+                            <input type="number" id="prisma-tinggi-prisma" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Tinggi prisma" oninput="calculatePrisma()">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Sisi Miring (b) dalam cm:</label>
+                            <input type="number" id="prisma-sisi-miring" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Untuk luas permukaan (opsional)" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-500 mb-3 italic">Keliling = 2 × (alas + sisi miring)</label>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'segilima') {
+                inputsHTML = `
+                    <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Panjang Sisi Segilima (s) dalam cm:</label>
+                            <input type="number" id="prisma-sisi-lima" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Sisi segilima beraturan" oninput="calculatePrisma()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi Prisma (tp) dalam cm:</label>
+                            <input type="number" id="prisma-tinggi-prisma" class="w-full px-4 py-3 text-lg border-2 border-purple-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all" placeholder="Tinggi prisma" oninput="calculatePrisma()">
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-200 mb-6">
+                        <p class="text-sm text-blue-800"><strong>Catatan:</strong> Rumus untuk segilima beraturan menggunakan konstanta matematika. Luas = ¼ × √(25 + 10√5) × s²</p>
+                    </div>
+                `;
+            }
+            
+            inputsDiv.innerHTML = inputsHTML;
+            document.getElementById('prisma-result').classList.add('hidden');
+        }
+
+        function calculatePrisma() {
+            const type = document.getElementById('prisma-type').value;
+            const result = document.getElementById('prisma-result');
+            let volume = 0;
+            let luasPermukaan = 0;
+            
+            if (type === 'segitiga') {
+                const sisiA = parseFloat(document.getElementById('prisma-sisi-a').value);
+                const sisiB = parseFloat(document.getElementById('prisma-sisi-b').value);
+                const sisiC = parseFloat(document.getElementById('prisma-sisi-c').value);
+                const tinggiPrisma = parseFloat(document.getElementById('prisma-tinggi-prisma').value);
+                
+                if (sisiA && sisiB && sisiC && tinggiPrisma && sisiA > 0 && sisiB > 0 && sisiC > 0 && tinggiPrisma > 0) {
+                    // Cek apakah ketiga sisi bisa membentuk segitiga
+                    if (sisiA + sisiB > sisiC && sisiA + sisiC > sisiB && sisiB + sisiC > sisiA) {
+                        // Hitung luas alas menggunakan rumus Heron
+                        const s = (sisiA + sisiB + sisiC) / 2;
+                        const luasAlas = Math.sqrt(s * (s - sisiA) * (s - sisiB) * (s - sisiC));
+                        
+                        // Hitung volume dan luas permukaan
+                        volume = luasAlas * tinggiPrisma;
+                        const kelilingAlas = sisiA + sisiB + sisiC;
+                        const luasSisiTegak = kelilingAlas * tinggiPrisma;
+                        luasPermukaan = (2 * luasAlas) + luasSisiTegak;
+                        
+                        document.getElementById('prisma-volume').textContent = `${volume.toFixed(2)} cm³`;
+                        document.getElementById('prisma-luas').textContent = `${luasPermukaan.toFixed(2)} cm²`;
+                        result.classList.remove('hidden');
+                    } else {
+                        document.getElementById('prisma-volume').textContent = 'Ketiga sisi tidak dapat membentuk segitiga!';
+                        document.getElementById('prisma-luas').textContent = 'Periksa kembali panjang sisi-sisinya';
+                        result.classList.remove('hidden');
+                    }
+                } else {
+                    result.classList.add('hidden');
+                }
+            } else if (type === 'persegi') {
+                const sisi = parseFloat(document.getElementById('prisma-sisi').value);
+                const tinggiPrisma = parseFloat(document.getElementById('prisma-tinggi-prisma').value);
+                
+                if (sisi && tinggiPrisma && sisi > 0 && tinggiPrisma > 0) {
+                    const luasAlas = sisi * sisi;
+                    volume = luasAlas * tinggiPrisma;
+                    const kelilingAlas = 4 * sisi;
+                    const luasSisiTegak = kelilingAlas * tinggiPrisma;
+                    luasPermukaan = (2 * luasAlas) + luasSisiTegak;
+                    
+                    document.getElementById('prisma-volume').textContent = `${volume.toFixed(2)} cm³`;
+                    document.getElementById('prisma-luas').textContent = `${luasPermukaan.toFixed(2)} cm²`;
+                    result.classList.remove('hidden');
+                } else {
+                    result.classList.add('hidden');
+                }
+            } else if (type === 'persegi-panjang') {
+                const panjang = parseFloat(document.getElementById('prisma-panjang').value);
+                const lebar = parseFloat(document.getElementById('prisma-lebar').value);
+                const tinggiPrisma = parseFloat(document.getElementById('prisma-tinggi-prisma').value);
+                
+                if (panjang && lebar && tinggiPrisma && panjang > 0 && lebar > 0 && tinggiPrisma > 0) {
+                    const luasAlas = panjang * lebar;
+                    volume = luasAlas * tinggiPrisma;
+                    const kelilingAlas = 2 * (panjang + lebar);
+                    const luasSisiTegak = kelilingAlas * tinggiPrisma;
+                    luasPermukaan = (2 * luasAlas) + luasSisiTegak;
+                    
+                    document.getElementById('prisma-volume').textContent = `${volume.toFixed(2)} cm³`;
+                    document.getElementById('prisma-luas').textContent = `${luasPermukaan.toFixed(2)} cm²`;
+                    result.classList.remove('hidden');
+                } else {
+                    result.classList.add('hidden');
+                }
+            } else if (type === 'trapesium') {
+                const sisiA = parseFloat(document.getElementById('prisma-sisi-a').value);
+                const sisiB = parseFloat(document.getElementById('prisma-sisi-b').value);
+                const tinggiTrapesium = parseFloat(document.getElementById('prisma-tinggi-trapesium').value);
+                const tinggiPrisma = parseFloat(document.getElementById('prisma-tinggi-prisma').value);
+                const sisiC = parseFloat(document.getElementById('prisma-sisi-c').value);
+                const sisiD = parseFloat(document.getElementById('prisma-sisi-d').value);
+                
+                if (sisiA && sisiB && tinggiTrapesium && tinggiPrisma && sisiA > 0 && sisiB > 0 && tinggiTrapesium > 0 && tinggiPrisma > 0) {
+                    const luasAlas = 0.5 * (sisiA + sisiB) * tinggiTrapesium;
+                    volume = luasAlas * tinggiPrisma;
+                    
+                    if (sisiC && sisiD && sisiC > 0 && sisiD > 0) {
+                        const kelilingAlas = sisiA + sisiB + sisiC + sisiD;
+                        const luasSisiTegak = kelilingAlas * tinggiPrisma;
+                        luasPermukaan = (2 * luasAlas) + luasSisiTegak;
+                        document.getElementById('prisma-luas').textContent = `${luasPermukaan.toFixed(2)} cm²`;
+                    } else {
+                        document.getElementById('prisma-luas').textContent = 'Masukkan semua sisi untuk menghitung luas permukaan';
+                    }
+                    
+                    document.getElementById('prisma-volume').textContent = `${volume.toFixed(2)} cm³`;
+                    result.classList.remove('hidden');
+                } else {
+                    result.classList.add('hidden');
+                }
+            } else if (type === 'trapesium-siku') {
+                const sisiA = parseFloat(document.getElementById('prisma-sisi-a').value);
+                const sisiB = parseFloat(document.getElementById('prisma-sisi-b').value);
+                const tinggiTrapesium = parseFloat(document.getElementById('prisma-tinggi-trapesium').value);
+                const tinggiPrisma = parseFloat(document.getElementById('prisma-tinggi-prisma').value);
+                
+                if (sisiA && sisiB && tinggiTrapesium && tinggiPrisma && sisiA > 0 && sisiB > 0 && tinggiTrapesium > 0 && tinggiPrisma > 0) {
+                    // Pastikan sisiB > sisiA untuk trapesium siku-siku yang valid
+                    if (sisiB <= sisiA) {
+                        document.getElementById('prisma-volume').textContent = 'Sisi sejajar bawah harus lebih panjang dari sisi atas!';
+                        document.getElementById('prisma-luas').textContent = 'Periksa kembali ukuran sisi sejajar';
+                        result.classList.remove('hidden');
+                        return;
+                    }
+                    
+                    // Hitung luas alas trapesium siku-siku
+                    const luasAlas = 0.5 * (sisiA + sisiB) * tinggiTrapesium;
+                    volume = luasAlas * tinggiPrisma;
+                    
+                    // Hitung sisi miring menggunakan teorema Pythagoras
+                    const sisiMiring = Math.sqrt(Math.pow(sisiB - sisiA, 2) + Math.pow(tinggiTrapesium, 2));
+                    
+                    // Hitung keliling alas (2 sisi tegak + 2 sisi sejajar + 1 sisi miring)
+                    const kelilingAlas = sisiA + sisiB + tinggiTrapesium + sisiMiring;
+                    const luasSisiTegak = kelilingAlas * tinggiPrisma;
+                    luasPermukaan = (2 * luasAlas) + luasSisiTegak;
+                    
+                    document.getElementById('prisma-volume').textContent = `${volume.toFixed(2)} cm³`;
+                    document.getElementById('prisma-luas').textContent = `${luasPermukaan.toFixed(2)} cm² (Sisi miring: ${sisiMiring.toFixed(2)} cm)`;
+                    result.classList.remove('hidden');
+                } else {
+                    result.classList.add('hidden');
+                }
+            } else if (type === 'jajargenjang') {
+                const alas = parseFloat(document.getElementById('prisma-alas-jajar').value);
+                const tinggiJajar = parseFloat(document.getElementById('prisma-tinggi-jajar').value);
+                const tinggiPrisma = parseFloat(document.getElementById('prisma-tinggi-prisma').value);
+                const sisiMiring = parseFloat(document.getElementById('prisma-sisi-miring').value);
+                
+                if (alas && tinggiJajar && tinggiPrisma && alas > 0 && tinggiJajar > 0 && tinggiPrisma > 0) {
+                    const luasAlas = alas * tinggiJajar;
+                    volume = luasAlas * tinggiPrisma;
+                    
+                    if (sisiMiring && sisiMiring > 0) {
+                        const kelilingAlas = 2 * (alas + sisiMiring);
+                        const luasSisiTegak = kelilingAlas * tinggiPrisma;
+                        luasPermukaan = (2 * luasAlas) + luasSisiTegak;
+                        document.getElementById('prisma-luas').textContent = `${luasPermukaan.toFixed(2)} cm²`;
+                    } else {
+                        document.getElementById('prisma-luas').textContent = 'Masukkan sisi miring untuk menghitung luas permukaan';
+                    }
+                    
+                    document.getElementById('prisma-volume').textContent = `${volume.toFixed(2)} cm³`;
+                    result.classList.remove('hidden');
+                } else {
+                    result.classList.add('hidden');
+                }
+            } else if (type === 'segilima') {
+                const sisi = parseFloat(document.getElementById('prisma-sisi-lima').value);
+                const tinggiPrisma = parseFloat(document.getElementById('prisma-tinggi-prisma').value);
+                
+                if (sisi && tinggiPrisma && sisi > 0 && tinggiPrisma > 0) {
+                    // Rumus luas segilima beraturan: (1/4) * √(25 + 10√5) * s²
+                    const konstanta = Math.sqrt(25 + 10 * Math.sqrt(5));
+                    const luasAlas = 0.25 * konstanta * sisi * sisi;
+                    volume = luasAlas * tinggiPrisma;
+                    
+                    const kelilingAlas = 5 * sisi;
+                    const luasSisiTegak = kelilingAlas * tinggiPrisma;
+                    luasPermukaan = (2 * luasAlas) + luasSisiTegak;
+                    
+                    document.getElementById('prisma-volume').textContent = `${volume.toFixed(2)} cm³`;
+                    document.getElementById('prisma-luas').textContent = `${luasPermukaan.toFixed(2)} cm²`;
+                    result.classList.remove('hidden');
+                } else {
+                    result.classList.add('hidden');
+                }
+            }
+        }
+
+        // Dynamic Limas Calculator
+        function changeLimasType() {
+            const type = document.getElementById('limas-type').value;
+            const inputsDiv = document.getElementById('limas-inputs');
+            
+            let inputsHTML = '';
+            if (type === 'persegi') {
+                inputsHTML = `
+                    <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Sisi Alas Persegi (s) dalam cm:</label>
+                            <input type="number" id="limas-sisi" class="w-full px-4 py-3 text-lg border-2 border-yellow-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-yellow-200 focus:border-yellow-500 transition-all" placeholder="Masukkan sisi alas" oninput="calculateLimas()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi Limas (t) dalam cm:</label>
+                            <input type="number" id="limas-tinggi" class="w-full px-4 py-3 text-lg border-2 border-yellow-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-yellow-200 focus:border-yellow-500 transition-all" placeholder="Masukkan tinggi limas" oninput="calculateLimas()">
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi Sisi Tegak (ts) dalam cm:</label>
+                        <input type="number" id="limas-tinggi-sisi" class="w-full px-4 py-3 text-lg border-2 border-yellow-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-yellow-200 focus:border-yellow-500 transition-all" placeholder="Untuk luas permukaan (opsional)" oninput="calculateLimas()">
+                    </div>
+                `;
+            } else if (type === 'segitiga') {
+                inputsHTML = `
+                    <div class="grid md:grid-cols-3 gap-4 mb-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Alas Segitiga (a) dalam cm:</label>
+                            <input type="number" id="limas-alas" class="w-full px-4 py-3 text-lg border-2 border-yellow-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-yellow-200 focus:border-yellow-500 transition-all" placeholder="Masukkan alas" oninput="calculateLimas()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi Segitiga (ts) dalam cm:</label>
+                            <input type="number" id="limas-tinggi-segitiga" class="w-full px-4 py-3 text-lg border-2 border-yellow-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-yellow-200 focus:border-yellow-500 transition-all" placeholder="Masukkan tinggi segitiga" oninput="calculateLimas()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi Limas (tl) dalam cm:</label>
+                            <input type="number" id="limas-tinggi" class="w-full px-4 py-3 text-lg border-2 border-yellow-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-yellow-200 focus:border-yellow-500 transition-all" placeholder="Masukkan tinggi limas" oninput="calculateLimas()">
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'persegi-panjang') {
+                inputsHTML = `
+                    <div class="grid md:grid-cols-3 gap-4 mb-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Panjang Alas (p) dalam cm:</label>
+                            <input type="number" id="limas-panjang" class="w-full px-4 py-3 text-lg border-2 border-yellow-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-yellow-200 focus:border-yellow-500 transition-all" placeholder="Masukkan panjang" oninput="calculateLimas()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Lebar Alas (l) dalam cm:</label>
+                            <input type="number" id="limas-lebar" class="w-full px-4 py-3 text-lg border-2 border-yellow-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-yellow-200 focus:border-yellow-500 transition-all" placeholder="Masukkan lebar" oninput="calculateLimas()">
+                        </div>
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-700 mb-3">Tinggi Limas (t) dalam cm:</label>
+                            <input type="number" id="limas-tinggi" class="w-full px-4 py-3 text-lg border-2 border-yellow-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-yellow-200 focus:border-yellow-500 transition-all" placeholder="Masukkan tinggi limas" oninput="calculateLimas()">
+                        </div>
+                    </div>
+                `;
+            }
+            
+            inputsDiv.innerHTML = inputsHTML;
+            document.getElementById('limas-result').classList.add('hidden');
+        }
+
+        function calculateLimas() {
+            const type = document.getElementById('limas-type').value;
+            const result = document.getElementById('limas-result');
+            let volume = 0;
+            let luasPermukaan = 0;
+            
+            if (type === 'persegi') {
+                const sisi = parseFloat(document.getElementById('limas-sisi').value);
+                const tinggi = parseFloat(document.getElementById('limas-tinggi').value);
+                const tinggiSisi = parseFloat(document.getElementById('limas-tinggi-sisi').value);
+                
+                if (sisi && tinggi && sisi > 0 && tinggi > 0) {
+                    const luasAlas = sisi * sisi;
+                    volume = (1/3) * luasAlas * tinggi;
+                    
+                    if (tinggiSisi && tinggiSisi > 0) {
+                        const luasSisiTegak = 4 * (0.5 * sisi * tinggiSisi);
+                        luasPermukaan = luasAlas + luasSisiTegak;
+                        document.getElementById('limas-luas').textContent = `${luasPermukaan.toFixed(2)} cm²`;
+                    } else {
+                        document.getElementById('limas-luas').textContent = 'Masukkan tinggi sisi tegak untuk menghitung luas permukaan';
+                    }
+                    
+                    document.getElementById('limas-volume').textContent = `${volume.toFixed(2)} cm³`;
+                    result.classList.remove('hidden');
+                } else {
+                    result.classList.add('hidden');
+                }
+            } else if (type === 'segitiga') {
+                const alas = parseFloat(document.getElementById('limas-alas').value);
+                const tinggiSegitiga = parseFloat(document.getElementById('limas-tinggi-segitiga').value);
+                const tinggi = parseFloat(document.getElementById('limas-tinggi').value);
+                
+                if (alas && tinggiSegitiga && tinggi && alas > 0 && tinggiSegitiga > 0 && tinggi > 0) {
+                    const luasAlas = 0.5 * alas * tinggiSegitiga;
+                    volume = (1/3) * luasAlas * tinggi;
+                    
+                    document.getElementById('limas-volume').textContent = `${volume.toFixed(2)} cm³`;
+                    document.getElementById('limas-luas').textContent = 'Perhitungan luas permukaan limas segitiga memerlukan data tambahan';
+                    result.classList.remove('hidden');
+                } else {
+                    result.classList.add('hidden');
+                }
+            } else if (type === 'persegi-panjang') {
+                const panjang = parseFloat(document.getElementById('limas-panjang').value);
+                const lebar = parseFloat(document.getElementById('limas-lebar').value);
+                const tinggi = parseFloat(document.getElementById('limas-tinggi').value);
+                
+                if (panjang && lebar && tinggi && panjang > 0 && lebar > 0 && tinggi > 0) {
+                    const luasAlas = panjang * lebar;
+                    volume = (1/3) * luasAlas * tinggi;
+                    
+                    document.getElementById('limas-volume').textContent = `${volume.toFixed(2)} cm³`;
+                    document.getElementById('limas-luas').textContent = 'Perhitungan luas permukaan limas persegi panjang memerlukan data tambahan';
+                    result.classList.remove('hidden');
+                } else {
+                    result.classList.add('hidden');
+                }
+            } else if (type === 'trapesium') {
+                const sisiA = parseFloat(document.getElementById('prisma-sisi-a').value);
+                const sisiB = parseFloat(document.getElementById('prisma-sisi-b').value);
+                const tinggiTrapesium = parseFloat(document.getElementById('prisma-tinggi-trapesium').value);
+                const tinggiPrisma = parseFloat(document.getElementById('prisma-tinggi-prisma').value);
+                const sisiC = parseFloat(document.getElementById('prisma-sisi-c').value);
+                const sisiD = parseFloat(document.getElementById('prisma-sisi-d').value);
+                
+                if (sisiA && sisiB && tinggiTrapesium && tinggiPrisma && sisiA > 0 && sisiB > 0 && tinggiTrapesium > 0 && tinggiPrisma > 0) {
+                    const luasAlas = 0.5 * (sisiA + sisiB) * tinggiTrapesium;
+                    volume = luasAlas * tinggiPrisma;
+                    
+                    if (sisiC && sisiD && sisiC > 0 && sisiD > 0) {
+                        const kelilingAlas = sisiA + sisiB + sisiC + sisiD;
+                        const luasSisiTegak = kelilingAlas * tinggiPrisma;
+                        luasPermukaan = (2 * luasAlas) + luasSisiTegak;
+                        document.getElementById('prisma-luas').textContent = `${luasPermukaan.toFixed(2)} cm²`;
+                    } else {
+                        document.getElementById('prisma-luas').textContent = 'Masukkan semua sisi untuk menghitung luas permukaan';
+                    }
+                    
+                    document.getElementById('prisma-volume').textContent = `${volume.toFixed(2)} cm³`;
+                    result.classList.remove('hidden');
+                } else {
+                    result.classList.add('hidden');
+                }
+            } else if (type === 'trapesium-siku') {
+                const sisiA = parseFloat(document.getElementById('prisma-sisi-a').value);
+                const sisiB = parseFloat(document.getElementById('prisma-sisi-b').value);
+                const tinggiTrapesium = parseFloat(document.getElementById('prisma-tinggi-trapesium').value);
+                const tinggiPrisma = parseFloat(document.getElementById('prisma-tinggi-prisma').value);
+                
+                if (sisiA && sisiB && tinggiTrapesium && tinggiPrisma && sisiA > 0 && sisiB > 0 && tinggiTrapesium > 0 && tinggiPrisma > 0) {
+                    // Pastikan sisiB > sisiA untuk trapesium siku-siku yang valid
+                    if (sisiB <= sisiA) {
+                        document.getElementById('prisma-volume').textContent = 'Sisi sejajar bawah harus lebih panjang dari sisi atas!';
+                        document.getElementById('prisma-luas').textContent = 'Periksa kembali ukuran sisi sejajar';
+                        result.classList.remove('hidden');
+                        return;
+                    }
+                    
+                    // Hitung luas alas trapesium siku-siku
+                    const luasAlas = 0.5 * (sisiA + sisiB) * tinggiTrapesium;
+                    volume = luasAlas * tinggiPrisma;
+                    
+                    // Hitung sisi miring menggunakan teorema Pythagoras
+                    const sisiMiring = Math.sqrt(Math.pow(sisiB - sisiA, 2) + Math.pow(tinggiTrapesium, 2));
+                    
+                    // Hitung keliling alas (2 sisi tegak + 2 sisi sejajar + 1 sisi miring)
+                    const kelilingAlas = sisiA + sisiB + tinggiTrapesium + sisiMiring;
+                    const luasSisiTegak = kelilingAlas * tinggiPrisma;
+                    luasPermukaan = (2 * luasAlas) + luasSisiTegak;
+                    
+                    document.getElementById('prisma-volume').textContent = `${volume.toFixed(2)} cm³`;
+                    document.getElementById('prisma-luas').textContent = `${luasPermukaan.toFixed(2)} cm² (Sisi miring: ${sisiMiring.toFixed(2)} cm)`;
+                    result.classList.remove('hidden');
+                } else {
+                    result.classList.add('hidden');
+                }
+            } else if (type === 'jajargenjang') {
+                const alas = parseFloat(document.getElementById('prisma-alas-jajar').value);
+                const tinggiJajar = parseFloat(document.getElementById('prisma-tinggi-jajar').value);
+                const tinggiPrisma = parseFloat(document.getElementById('prisma-tinggi-prisma').value);
+                const sisiMiring = parseFloat(document.getElementById('prisma-sisi-miring').value);
+                
+                if (alas && tinggiJajar && tinggiPrisma && alas > 0 && tinggiJajar > 0 && tinggiPrisma > 0) {
+                    const luasAlas = alas * tinggiJajar;
+                    volume = luasAlas * tinggiPrisma;
+                    
+                    if (sisiMiring && sisiMiring > 0) {
+                        const kelilingAlas = 2 * (alas + sisiMiring);
+                        const luasSisiTegak = kelilingAlas * tinggiPrisma;
+                        luasPermukaan = (2 * luasAlas) + luasSisiTegak;
+                        document.getElementById('prisma-luas').textContent = `${luasPermukaan.toFixed(2)} cm²`;
+                    } else {
+                        document.getElementById('prisma-luas').textContent = 'Masukkan sisi miring untuk menghitung luas permukaan';
+                    }
+                    
+                    document.getElementById('prisma-volume').textContent = `${volume.toFixed(2)} cm³`;
+                    result.classList.remove('hidden');
+                } else {
+                    result.classList.add('hidden');
+                }
+            } else if (type === 'segilima') {
+                const sisi = parseFloat(document.getElementById('prisma-sisi-lima').value);
+                const tinggiPrisma = parseFloat(document.getElementById('prisma-tinggi-prisma').value);
+                
+                if (sisi && tinggiPrisma && sisi > 0 && tinggiPrisma > 0) {
+                    // Rumus luas segilima beraturan: (1/4) * √(25 + 10√5) * s²
+                    const konstanta = Math.sqrt(25 + 10 * Math.sqrt(5));
+                    const luasAlas = 0.25 * konstanta * sisi * sisi;
+                    volume = luasAlas * tinggiPrisma;
+                    
+                    const kelilingAlas = 5 * sisi;
+                    const luasSisiTegak = kelilingAlas * tinggiPrisma;
+                    luasPermukaan = (2 * luasAlas) + luasSisiTegak;
+                    
+                    document.getElementById('prisma-volume').textContent = `${volume.toFixed(2)} cm³`;
+                    document.getElementById('prisma-luas').textContent = `${luasPermukaan.toFixed(2)} cm²`;
+                    result.classList.remove('hidden');
+                } else {
+                    result.classList.add('hidden');
+                }
+            }
+        }
+
+        // Initialize dynamic calculators when simulation is opened
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize prisma type on page load
+            setTimeout(() => {
+                if (document.getElementById('prisma-type')) {
+                    changePrismaType();
+                }
+                if (document.getElementById('limas-type')) {
+                    changeLimasType();
+                }
+            }, 100);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97f5453b32eefd04',t:'MTc1NzkwOTM4NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
